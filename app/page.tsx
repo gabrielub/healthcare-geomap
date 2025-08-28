@@ -1,8 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
+
+//import HealthcareLocator from "@/components/HealthcareLocator"; 
+
 
 import { PatientForm } from "@/components/forms/PatientForm";
 import { PasskeyModal } from "@/components/PasskeyModal";
+const HealthcareLocator = dynamic(() => import("@/components/HealthcareLocator"), { ssr: false });
 
 const Home = ({ searchParams }: SearchParamProps) => {
   const isAdmin = searchParams?.admin === "true";
@@ -25,7 +30,7 @@ const Home = ({ searchParams }: SearchParamProps) => {
 
           <div className="text-14-regular mt-20 flex justify-between">
             <p className="justify-items-end text-dark-600 xl:text-left">
-              © 2024 CarePluse
+              © 2025 Final Year
             </p>
             <Link href="/?admin=true" className="text-green-500">
               Admin
@@ -33,6 +38,15 @@ const Home = ({ searchParams }: SearchParamProps) => {
           </div>
         </div>
       </section>
+
+
+
+<Link href="/locator">
+  <button className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+    Find Nearby Healthcenters
+  </button>
+</Link>
+
 
       <Image
         src="/assets/images/onboarding-img.png"

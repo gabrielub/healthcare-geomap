@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Plus_Jakarta_Sans as FontSans } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import 'leaflet/dist/leaflet.css';
+
 
 import { cn } from "@/lib/utils";
 
